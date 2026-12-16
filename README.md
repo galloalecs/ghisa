@@ -34,3 +34,9 @@ Tutte le schermate condividono ora la stessa direzione visiva ispirata al banner
 
 ## Versione 4.0 — hero uniforme su tutte le schermate
 Introdotta un'intestazione grafica a due righe per ogni sezione, modellata sulla reference fornita: prima riga bianca, seconda riga giallo acido, caratteri extra-bold, maiuscolo, sfondo blu navy sfumato, kicker LIFT LAB e bordo laterale acid yellow. Titoli: TRAIN HARD / PROGRESS SMART, LE TUE / SCHEDE, FORZA / PROGRESSIONE, LA MIA / HOME GYM, LIBRERIA / ESERCIZI. Le intestazioni H1 preesistenti vengono rimosse dalla vista per evitare duplicazioni.
+
+## 4.1
+Riepilogo sessione, avanzamento serie, volume completato, confronto ultima seduta, duplicazione e riordino schede. Controllo sintattico effettuato; test browser e iPhone ancora necessari.
+
+## 4.2 — Progressi e sicurezza
+Nuova scheda Progressi: volume settimanale (4/8/12 settimane), frequenza, serie spuntate, distribuzione e massimo carico giornaliero per esercizio. Copia automatica locale della versione precedente prima di ogni modifica, esportabile e ripristinabile da Attrezzi. Importazione con controllo struttura e conferma. Rimossi i gestori di importazione biometrica; i dati storici restano compatibili. La copia locale non è sincronizzazione iCloud e non protegge dalla cancellazione dei dati del browser. Test Node con backup reale e DOM simulato: rendering delle sei schede, salvataggio e ripristino. Test browser bloccato dall'ambiente; Safari non verificato.
