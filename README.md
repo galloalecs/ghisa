@@ -1,4 +1,4 @@
-# Ghisa 2.3 — Connected Edition
+# Ghisa 2.4 — Connected Edition
 
 Costo Ghisa: 0 €. Nessun dato personale incluso. Prima di aggiornare esporta il backup dalla versione precedente; conserva entrambe le copie. Importa il backup nella nuova app solo se non contiene dati più recenti. L'importazione Salute non modifica schede o allenamenti.
 
@@ -20,8 +20,20 @@ Salute > seleziona il JSON da iCloud Drive. L'app non può leggere iCloud in bac
 ## Verifiche
 Sintassi JavaScript verificata; test su Safari e Comandi Rapidi reali ancora necessari. I suggerimenti di recupero non sono clinici. Conserva backup regolari.
 
-## Sonno grezzo (2.3)
+## Sonno grezzo (2.4)
 Invia un dizionario con data del risveglio, fonte, inizio_notte, fine_notte e sonno (lista di dizionari con inizio, fine, fase, fonte). Usa date ISO 8601 con fuso orario. Scegli una finestra notturna esplicita, per esempio dalle 20 del giorno precedente alle 12 del giorno del risveglio, adattandola alle abitudini. Non sommare le durate in Comandi Rapidi. GHISA ritaglia gli intervalli alla finestra, esclude veglia e a letto, unisce gli intervalli di sonno sovrapposti e rifiuta fasi sconosciute o fonti multiple dichiarate. In caso di conflitti fra veglia e sonno, prevale il campione di sonno: non replica necessariamente l'algoritmo Apple. Il formato precedente resta supportato. Il file sonno-esempio.json contiene dati sintetici per test, non dati reali: risultato atteso 6h56. Non importarlo nello storico reale.
 
 ## Icona bumper
 Pubblica tutti i file nello stesso percorso. Esporta un backup prima di rimuovere o reinstallare una web app: Safari potrebbe conservare la vecchia icona e la reinstallazione potrebbe separare o cancellare i dati locali.
+
+
+## Importazione campioni COROS (2.4)
+
+Nella scheda Salute puoi incollare direttamente più oggetti JSON separati da righe vuote, con `inizio`, `fine`, `fase` e `minuti` esportati da Comandi Rapidi. GHISA converte le date italiane, conserva i campioni e calcola il sonno unendo intervalli sovrapposti; gli episodi inferiori a 60 minuti restano nei campioni ma non vengono conteggiati come sonno notturno.
+
+
+## Correzione 2.4.1
+
+- I campioni COROS con durata zero (per esempio una fase Veglia con inizio e fine uguali) vengono conservati ma ignorati nel calcolo degli intervalli: non bloccano più l'importazione.
+- Se l'importazione fallisce, il testo incollato resta nel campo e viene mostrato il messaggio d'errore, così non occorre ricopiarlo.
+- L'importazione Salute aggiorna solo i dati salute e non modifica schede o allenamenti.
