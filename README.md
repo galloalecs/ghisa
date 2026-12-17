@@ -1,42 +1,30 @@
-# LIFT LAB 3.5 — Competition Blue
+# LIFT LAB 5.0 — Hybrid Performance System
+Pubblicare i file di questa cartella nella radice del repository esistente. Prima esportare il backup dall'app. Non pubblicare i JSON personali. La chiave locale ghisa e il formato S/L restano invariati; import compatibile con i backup Ghisa. Nessuna sincronizzazione cloud.
 
-Questa release riparte dal codice sorgente GHISA 2.4.1, preservando il motore dati e lo storico degli allenamenti.
+Novità: grafici temporali per alzata (massimo, volume, ripetizioni, 1RM indicativo), filtri 4/8/12 settimane o tutto, storico; modalità focus; diario tecnico e RPE per seduta/esercizio; suggerimento contestuale condizionato al feedback precedente, annotabile o ignorabile; calcolatore dischi; percentuale massimale nelle schede; spostamento sedute non iniziate verso date libere; indicatore sedute passate non chiuse; correzione titolo programma e riferimento icona Apple. La chiusura seduta non modifica più automaticamente i carichi della scheda. Timer con vibrazione se supportata e rilascio wake lock. Backup locale precedente già presente.
 
-## Modifiche effettive
-- Branding LIFT LAB e tema Competition Blue / navy.
-- Nuova dashboard introduttiva con riepilogo del programma del giorno, sessioni settimanali, totale allenamenti e ultima sessione.
-- Rimozione dalla schermata Calendario del pannello «Recupero di oggi», del modulo di importazione biometrica e dei relativi suggerimenti.
-- Rimozione della scheda Salute dalla navigazione e del pannello di importazione Salute.
-- Schermata Massimali aggiornata con stima 1RM Epley indicativa e barre dello storico ricavate dalle serie completate.
-- Timer tra le serie, schede, calendario, esercizi, attrezzi e backup conservati.
-- Manifest PWA aggiornato per LIFT LAB.
+Verifiche: sintassi JS e service worker; rendering simulato delle sei sezioni con copia del database originale; grafico Snatch, cambio metrica e periodo, salvataggio feedback, snapshot, focus e calcolatore. Chromium ha bloccato la navigazione locale per policy; non sono stati verificati layout reale, interazioni complete, Safari, installazione PWA, suono/vibrazione o aggiornamento icona su iPhone. Non è una release certificata. Restano da approfondire analisi stagnazioni, storico decisioni completo, proposta strutturata prossima seduta, verifica ergonomia a una mano e test completi import/ripristino.
 
-## Dati
-I vecchi valori biometrici eventualmente presenti nel backup locale NON vengono cancellati automaticamente: sono mantenuti nascosti per non alterare o danneggiare backup e storico. Le nuove schermate non li mostrano e non offrono più importazione Salute. La cancellazione definitiva dal database richiede una migrazione separata, dopo un backup e un consenso esplicito.
+## 5.1 — revisione correttiva
+- Timer con scadenza persistente e avviso differito; iOS non garantisce audio in background. Usare il timer nativo Orologio se serve un allarme a schermo bloccato.
+- Record di carico anche su serie multiple; esclusione delle serie con elastici.
+- Modifica, cambio gruppo, eliminazione o archiviazione degli esercizi personalizzati.
+- Nomi inglesi visualizzati mantenendo gli identificatori storici.
+- Inventario elastici e selezione multipla per serie, con resistenza nominale e modalità.
+- Test Node con DOM simulato: sei schermate, record, eliminazione, scadenza timer. Safari/iPhone non collaudati.
+- Restano da completare: grafici specifici assistenza, gestione completa inventario, coach avanzato e collaudo browser.
 
-## Test
-Controllo sintattico JavaScript con Node.js superato. Restano necessari test manuali su iPhone e Mac: importazione backup, calendario, apertura allenamento, completamento serie, timer e ripristino.
+## 5.2 — revisione
+Ricerca bilingue, peso medio, storico elastici e decisioni Coach, modifica inventario. Timer invariato.
 
-## Pubblicazione
-Esporta prima un backup dall'app in uso. Pubblica il contenuto della cartella `Ghisa-2.4-bumper` su GitHub Pages. Non sovrascrivere l'installazione iPhone finché non hai verificato il backup e il caricamento dello storico.
+5.3: selezione grafica elastici, modalità adattive per serie. Immagini incorporate offline.
 
-## Palette 3.6
-Blu Competition e navy restano i colori dominanti; il giallo acido (#D7F000) è usato solo per piccoli accenti, indicatori di stato e dettagli di evidenza.
 
-## Versione 3.7
-Rimossa l'icona decorativa dall'intestazione interna dell'app: resta il wordmark LIFT LAB. L'icona ufficiale della PWA/iPhone nei file icon-180/192/512 rimane invariata.
+## 5.4 – Power Bands inventory
+Quantità per colore con immagini integrate; selezione ripetuta fino alla quantità disponibile.
 
-## Versione 3.8
-I titoli di tutte le schermate (`h1`, `h2`, `h3`) visualizzano la prima lettera in maiuscolo, mantenendo il resto del testo in minuscolo secondo lo stile sentence case.
+## 5.5 Visual Home Gym
+Inventario grafico dischi, manubri e kettlebell; quantità individuali. Alcuni pesi non hanno ancora render dedicati.
 
-## Versione 3.9 — sistema grafico unificato
-Tutte le schermate condividono ora la stessa direzione visiva ispirata al banner TRAIN HARD. / PROGRESS SMART.: fondi navy e blu profondi, pannelli blu, titoli ad alto contrasto con accento verticale giallo acido, sottolineature e stati selezionati giallo acido. La dashboard mantiene il grande hero a due righe; schede, massimali, attrezzi, esercizi e calendario usano lo stesso linguaggio visivo.
 
-## Versione 4.0 — hero uniforme su tutte le schermate
-Introdotta un'intestazione grafica a due righe per ogni sezione, modellata sulla reference fornita: prima riga bianca, seconda riga giallo acido, caratteri extra-bold, maiuscolo, sfondo blu navy sfumato, kicker LIFT LAB e bordo laterale acid yellow. Titoli: TRAIN HARD / PROGRESS SMART, LE TUE / SCHEDE, FORZA / PROGRESSIONE, LA MIA / HOME GYM, LIBRERIA / ESERCIZI. Le intestazioni H1 preesistenti vengono rimosse dalla vista per evitare duplicazioni.
-
-## 4.1
-Riepilogo sessione, avanzamento serie, volume completato, confronto ultima seduta, duplicazione e riordino schede. Controllo sintattico effettuato; test browser e iPhone ancora necessari.
-
-## 4.2 — Progressi e sicurezza
-Nuova scheda Progressi: volume settimanale (4/8/12 settimane), frequenza, serie spuntate, distribuzione e massimo carico giornaliero per esercizio. Copia automatica locale della versione precedente prima di ogni modifica, esportabile e ripristinabile da Attrezzi. Importazione con controllo struttura e conferma. Rimossi i gestori di importazione biometrica; i dati storici restano compatibili. La copia locale non è sincronizzazione iCloud e non protegge dalla cancellazione dei dati del browser. Test Node con backup reale e DOM simulato: rendering delle sei schede, salvataggio e ripristino. Test browser bloccato dall'ambiente; Safari non verificato.
+5.6: inventario standard separato, pesi concordati, immagini dischi corrette. Dati preesistenti conservati.
