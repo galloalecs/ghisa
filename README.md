@@ -1,4 +1,4 @@
-# LIFT LAB 5.0 — Hybrid Performance System
+# LIFT LAB 5.7 — Hybrid Performance System
 Pubblicare i file di questa cartella nella radice del repository esistente. Prima esportare il backup dall'app. Non pubblicare i JSON personali. La chiave locale ghisa e il formato S/L restano invariati; import compatibile con i backup Ghisa. Nessuna sincronizzazione cloud.
 
 Novità: grafici temporali per alzata (massimo, volume, ripetizioni, 1RM indicativo), filtri 4/8/12 settimane o tutto, storico; modalità focus; diario tecnico e RPE per seduta/esercizio; suggerimento contestuale condizionato al feedback precedente, annotabile o ignorabile; calcolatore dischi; percentuale massimale nelle schede; spostamento sedute non iniziate verso date libere; indicatore sedute passate non chiuse; correzione titolo programma e riferimento icona Apple. La chiusura seduta non modifica più automaticamente i carichi della scheda. Timer con vibrazione se supportata e rilascio wake lock. Backup locale precedente già presente.
@@ -28,3 +28,17 @@ Inventario grafico dischi, manubri e kettlebell; quantità individuali. Alcuni p
 
 
 5.6: inventario standard separato, pesi concordati, immagini dischi corrette. Dati preesistenti conservati.
+
+
+## 5.7 — Compact Training (18 dicembre 2026)
+
+- **Massimali:** all'avvio, all'importazione e al ripristino viene recuperato il carico massimo reale dalle serie spuntate, anche multiple e nelle sedute aperte. Le equivalenze Squat / Back Squat, Panca piana / Bench Press e gli altri nomi inglesi noti mantengono gli identificatori originari delle schede e dello storico. Il riferimento non diminuisce automaticamente; il record registrato, il massimo di una singola e la stima Epley sono distinti. Serie assistite, con elastici o a corpo libero escluse dal record di carico.
+- **RPE:** scala 1–10 colorata con descrizione e possibilità di cancellare la valutazione ("Non indicato") nella seduta o nel singolo esercizio.
+- **Timer:** -30s / +30s / Salta, barra del tempo restante, pulsanti senza ritorno a capo e scadenza persistente. Nessuna modifica alla gestione dell'audio in background: BUG-001 rimane sospeso come concordato.
+- **Elastici:** stessa grafica della 5.6; selezione più compatta con tre colonne anche su iPhone e conteggio selezionati/disponibili.
+- **Home Gym:** griglia 5 colonne dischi, 4 manubri e 3 kettlebell su desktop; due colonne su schermi piccoli, ultimo elemento dispari centrato. Immagini originali approvate mostrate con ritagli e maschere CSS per contorni più puliti, senza ricampionare le immagini. Due asset PNG aggiunti e inclusi nella cache offline. I pesi standard concordati sono conservati. Corretto il parsing della vecchia lista pesi separata da virgole.
+- **Dati:** chiave locale ghisa, struttura S/L, formato backup e icone originali mantenuti. Nessun dato personale incluso nel pacchetto.
+
+**Installazione:** prima esportare un backup dall'iPhone. Estrarre lo ZIP e pubblicare tutti e nove i file nella radice del repository esistente (inclusi gear-plates.png e gear-strength.png). Non pubblicare backup personali. Aprire lo stesso URL su iPhone; verificare il numero di versione 5.7 e la presenza dello storico. Non cancellare i dati del sito. La grafica è incorporata o servita dagli asset locali e non richiede un servizio a pagamento.
+
+**Collaudo:** test automatici Node con DOM simulato su copia del backup Ghisa (18 schede, 3 allenamenti, 2 chiusi), sei sezioni, recupero massimali/alias, aggiornamento serie, grafici, backup/importazione/ripristino, RPE, timer e selezione elastici. Controllo archivio e asset offline. Il browser locale non è disponibile; visualizzazione e maschere CSS, audio, PWA e Safari/iPhone reali non sono stati collaudati sul dispositivo.
