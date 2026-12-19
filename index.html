@@ -240,8 +240,9 @@ body:has(#timer:not([hidden])) main{padding-bottom:calc(230px + env(safe-area-in
 .gear-grid .gear-photo.strength{-webkit-mask-image:none;mask-image:none}
 .gear-photo.strength.db{-webkit-clip-path:polygon(35% 4%,64% 4%,77% 15%,78% 24%,66% 38%,59% 39%,59% 53%,67% 54%,81% 65%,82% 77%,73% 88%,66% 96%,33% 96%,25% 94%,18% 83%,18% 65%,32% 54%,41% 53%,41% 39%,34% 39%,22% 25%,22% 15%);clip-path:polygon(35% 4%,64% 4%,77% 15%,78% 24%,66% 38%,59% 39%,59% 53%,67% 54%,81% 65%,82% 77%,73% 88%,66% 96%,33% 96%,25% 94%,18% 83%,18% 65%,32% 54%,41% 53%,41% 39%,34% 39%,22% 25%,22% 15%)}
 .gear-photo.strength.kb{-webkit-clip-path:polygon(evenodd,50% 4%,66% 6%,77% 12%,85% 22%,88% 32%,86% 42%,80% 47%,82% 58%,85% 69%,83% 79%,76% 88%,66% 94%,58% 96%,41% 96%,32% 94%,24% 89%,18% 80%,15% 70%,17% 59%,20% 47%,13% 40%,11% 32%,13% 22%,20% 12%,32% 6%,50% 4%,50% 17%,38% 18%,30% 23%,27% 29%,28% 35%,32% 41%,38% 46%,50% 44%,62% 46%,68% 41%,72% 35%,73% 29%,70% 23%,62% 18%,50% 17%,50% 4%);clip-path:polygon(evenodd,50% 4%,66% 6%,77% 12%,85% 22%,88% 32%,86% 42%,80% 47%,82% 58%,85% 69%,83% 79%,76% 88%,66% 94%,58% 96%,41% 96%,32% 94%,24% 89%,18% 80%,15% 70%,17% 59%,20% 47%,13% 40%,11% 32%,13% 22%,20% 12%,32% 6%,50% 4%,50% 17%,38% 18%,30% 23%,27% 29%,28% 35%,32% 41%,38% 46%,50% 44%,62% 46%,68% 41%,72% 35%,73% 29%,70% 23%,62% 18%,50% 17%,50% 4%)}
+.recurrence-panel summary{cursor:pointer}.recurrence-line{flex-wrap:wrap;gap:8px;margin-top:12px}.recurrence-line .g{min-width:120px}.recurrence-line p{margin:2px 0}.recurrence-line button{white-space:nowrap;touch-action:manipulation}
 </style></head><body>
-<header class="brand"><div><strong>LIFT LAB</strong><small>STRENGTH · SCIENCE · PERFORMANCE</small></div><span class="version">5.8</span></header><main id="app">Carico i tuoi dati…</main>
+<header class="brand"><div><strong>LIFT LAB</strong><small>STRENGTH · SCIENCE · PERFORMANCE</small></div><span class="version">5.9</span></header><main id="app">Carico i tuoi dati…</main>
 <div id="timer" hidden aria-label="Timer recupero"><div class="timer-readout"><b id="tt" role="timer"></b><progress id="timer-progress" max="1" value="0" aria-label="Tempo di recupero restante"></progress></div><div class="timer-actions"><button data-a="sub" aria-label="Sottrai 30 secondi">−30s</button><button data-a="add" aria-label="Aggiungi 30 secondi">+30s</button><button data-a="stop">Salta</button></div></div>
 <nav id="nav"></nav>
 <script>
@@ -275,7 +276,7 @@ const DAYS=[[['Snatch','Snatch',1,'o'],['Snatch pull','Snatch',1,'p'],['Overhead
 [['Power clean','Clean',.85,'o'],['Jerk dai supporti','Jerk',.95,'o'],['Stacco rumeno','Stacco da terra',.7,'s']]];
 function generate(k){const miss=LIFTS.filter(([n])=>!maxFor(n)&&n!=='Panca piana');if(miss.length){tab='max';note='Prima inserisci: '+miss.map(x=>x[1]).join(', ')+'.';return}
  const[name,,pct,or,sr]=PR[k],past=new Set(Object.entries(S.cal).filter(([d])=>d<start).map(x=>x[1]));
- S.plans=S.plans.filter(p=>!p.gen||past.has(p.id));for(const d in S.cal)if(d>=start)delete S.cal[d];S.rep={};
+ S.plans=S.plans.filter(p=>!p.gen||past.has(p.id));for(const d in S.cal)if(d>=start)delete S.cal[d];S.rep={};S.repPast=[];
  const W2=week(),drill=(name,list,n,r,rest)=>{const p={id:uid(),gen:true,name,ex:list.map(e=>({n:e,rest,sets:Array.from({length:n},()=>({kg:0,r,inc:0}))}))};S.plans.push(p);return p.id};
  const R=drill('Tennis + rapidità',['Scaletta di agilità','Skip veloce sul posto','Split step e scatto','Spostamenti laterali'],4,20,45),C=drill('Tennis + cardio',[cardioName()],1,20,60);
  let g=0;for(let i=0;i<pct.length*7;i++){const d=new Date(start+'T12:00');d.setDate(d.getDate()+i);const w=Math.floor(i/7),k2=iso(d),t2=W2[d.getDay()];if(i%7===0)g=0;
@@ -389,7 +390,63 @@ let tab='oggi',day=iso(new Date()),month=new Date(),edit=null,group='Snatch',his
 function local(){try{const next=JSON.stringify({S,L});const old=localStorage.ghisa;if(old&&old!==next)autoSnapshot(old);localStorage.ghisa=next;status='Dati salvati su questo dispositivo.'}catch(e){status='ATTENZIONE: salvataggio non riuscito. Esporta subito un backup.';alert(status)}}
 function save(){local()}
 function init(){try{const x=JSON.parse(localStorage.ghisa);if(x&&validData(x.S,x.L)){S=x.S;L=x.L;if(reconcileRecords())local()}}catch(e){} status='Dati locali. Esporta regolarmente un backup.';render()}
-const planFor=d=>{let id=S.cal[d];if(id===undefined){const r=S.rep[new Date(d+'T12:00').getDay()];if(r&&d>=r.from)id=r.p}return S.plans.find(p=>p.id===id)};
+const weekdayOf=d=>new Date(d+'T12:00').getDay();
+function shiftedDay(d,n){const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return iso(x)}
+function ruleHits(r,d){return !!(r&&typeof r.from==='string'&&d>=r.from&&(!r.until||d<=r.until))}
+function recurrenceAt(d){const w=weekdayOf(d),r=S.rep[w];if(ruleHits(r,d))return r;return (S.repPast||[]).slice().reverse().find(x=>x.w===w&&ruleHits(x,d))}
+const planFor=d=>{let id=S.cal[d];if(id===undefined)id=recurrenceAt(d)?.p;return S.plans.find(p=>p.id===id)};
+function activeRecurrences(){const today=iso(new Date());return Object.entries(S.rep||{}).filter(([w,r])=>r&&(!r.until||r.until>=today)&&S.plans.some(p=>p.id===r.p)).sort((a,b)=>(Number(a[0])+6)%7-(Number(b[0])+6)%7)}
+function savedSessionId(k,d){const prefix='log_'+d+'_';return k.startsWith(prefix)?k.slice(prefix.length):null}
+function sessionHasWork(l){return !!(l&&(l.done||(l.ex||[]).some(x=>(x.sets||[]).some(t=>t.ok))))}
+function pinSavedRecurrence(w,r,cutoff){
+ for(const [k,l] of Object.entries(L)){
+  if(!l||l.d<cutoff||weekdayOf(l.d)!==w||!ruleHits(r,l.d)||S.cal[l.d]!==undefined||planFor(l.d)?.id!==r.p||savedSessionId(k,l.d)!==r.p)continue;
+  if(sessionHasWork(l)||(l.ex||[]).length||l.wu||l.rpe||l.tech||l.notes)S.cal[l.d]=r.p;
+ }
+}
+function retireRecurrence(w,cutoff){
+ const r=S.rep[w];if(!r)return;
+ pinSavedRecurrence(w,r,cutoff);
+ const last=shiftedDay(cutoff,-1),until=r.until&&r.until<last?r.until:last;
+ if(r.from<=until)(S.repPast||=[]).push({...r,w,until});
+ delete S.rep[w];
+}
+function startRecurrence(){
+ const p=planFor(day);if(!p)return;
+ const w=weekdayOf(day),old=S.rep[w],until=shiftedDay(day,21);
+ if(old&&old.p===p.id&&old.from===day&&old.until===until){note='Ricorrenza di 4 settimane già attiva.';return}
+ if(old&&(!old.until||old.until>=day)){
+  if(!confirm('Sostituire la ricorrenza di questo giorno della settimana? Le sedute già registrate restano salvate.'))return;
+ }
+ if(old)retireRecurrence(w,day);
+ S.rep[w]={p:p.id,from:day,until};
+ save();note='Ricorrenza impostata per 4 settimane, inclusa la data selezionata. Le assegnazioni manuali restano prioritarie.';
+}
+function stopRecurrence(w){
+ const r=S.rep[w];if(!r||!Number.isInteger(w)||w<0||w>6)return;
+ const cutoff=iso(new Date());
+ if(!confirm('Interrompere questa ricorrenza da oggi? Le sedute già registrate e le assegnazioni manuali verranno conservate.'))return;
+ retireRecurrence(w,cutoff);save();note='Ricorrenza interrotta. Le assegnazioni manuali e le sedute registrate sono rimaste salvate.';
+}
+function changeAssignment(id){
+ const current=planFor(day)?.id||'';
+ if(id===current)return;
+ if(id&&!S.plans.some(p=>p.id===id))return;
+ const old=L[key()];
+ if(sessionHasWork(old)&&!confirm('Questa seduta contiene serie registrate o è già chiusa. Cambiare scheda mantenendo la seduta salvata e riapribile?'))return;
+ S.cal[day]=id;open=0;pick=false;swap=-1;arm='';
+ save();note=old?'Scheda cambiata. La seduta precedente è conservata nelle sedute salvate del giorno.':'Scheda aggiornata.';
+}
+function recurrencePanel(){
+ const names=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'],rows=activeRecurrences();
+ if(!rows.length)return '';
+ return `<details class="box recurrence-panel"><summary>Ricorrenze attive (${rows.length})</summary>${rows.map(([w,r])=>{const p=S.plans.find(p=>p.id===r.p);return `<div class="row recurrence-line"><div class="g"><b>${E(names[+w])} · ${E(p.name)}</b><p class="mut">${r.until?'Fino al '+E(r.until.split('-').reverse().join('/')):'Senza scadenza · versione precedente'}</p></div>${btn('stoprep','Interrompi',w)}</div>`}).join('')}</details>`;
+}
+function savedSessionsPanel(){
+ const rows=Object.entries(L).filter(([k,l])=>l.d===day&&k!==key()&&((l.ex||[]).length||l.done||l.wu||l.rpe||l.tech||l.notes)).map(([k,l])=>({id:savedSessionId(k,day),l})).filter(x=>x.id==='free'||S.plans.some(p=>p.id===x.id));
+ if(!rows.length)return '';
+ return `<details class="box"><summary>Altre sedute salvate del giorno (${rows.length})</summary>${rows.map(({id,l})=>`<div class="row recurrence-line"><div class="g"><b>${E(l.name||'Allenamento')}</b><p class="mut">${l.done?'Completata':'Bozza'} · ${(l.ex||[]).reduce((a,x)=>a+(x.sets||[]).filter(t=>t.ok).length,0)} serie registrate</p></div>${btn('resumeassignment','Apri',id==='free'?'':id)}</div>`).join('')}</details>`;
+}
 const key=()=>'log_'+day+'_'+((planFor(day)||{}).id||'free');
 const session=()=>{if(L[key()])return L[key()];const p=planFor(day);return{d:day,name:p?p.name:'Libero',done:false,ex:p?p.ex.map(x=>({n:x.n,rest:x.rest,sets:x.sets.map(t=>({...t,ok:false}))})):[]}};
 const edited=()=>{const k=key();return[k,L[k]=session()]};
@@ -399,7 +456,7 @@ const btn=(a,t,v='',c='')=>`<button data-a="${a}" data-v="${E(v)}" class="${c}">
 const opts=(l,s)=>l.map(([v,t])=>`<option value="${E(v)}" ${v===s?'selected':''}>${E(t)}</option>`).join('');
 const allEx=g=>[...new Set(G[g].concat(S.custom[g]||[]))].filter(n=>!(S.archived||[]).includes(n)).sort((a,b)=>displayName(a).localeCompare(displayName(b))); 
 function vOggi(){const y=month.getFullYear(),m=month.getMonth(),sel=new Date(day+'T12:00');
- const cell=d=>{const k=iso(d),done=Object.values(L).some(l=>l.d===k&&l.done);return btn('day',d.getDate(),k,(k===day?'sel ':'')+(planFor(k)||Object.values(L).some(l=>l.d===k&&l.ex.length)?'has ':'')+(done?'ok':planFor(k)&&k<iso(new Date())?'missed':''))};
+ const cell=d=>{const k=iso(d),done=Object.values(L).some(l=>l.d===k&&l.done);return btn('day',d.getDate(),k,(k===day?'sel ':'')+(planFor(k)||Object.entries(L).some(([id,l])=>l.d===k&&(sessionHasWork(l)||(id==='log_'+k+'_'+(planFor(k)?.id||'free')&&l.ex.length)))?'has ':'')+(done?'ok':planFor(k)&&k<iso(new Date())?'missed':''))};
  let c=W('L,M,M,G,V,S,D').map(x=>`<span class="mut">${x}</span>`).join('');
  if(full){c+='<span></span>'.repeat((new Date(y,m,1).getDay()+6)%7);for(let i=1;i<=new Date(y,m+1,0).getDate();i++)c+=cell(new Date(y,m,i))}
  else for(let i=0;i<7;i++){const d=new Date(sel);d.setDate(d.getDate()-(sel.getDay()+6)%7+i);c+=cell(d)}
@@ -411,7 +468,7 @@ function vOggi(){const y=month.getFullYear(),m=month.getMonth(),sel=new Date(day
  const latest=Object.values(L).filter(l=>l.ex&&l.ex.length).sort((a,b)=>b.d.localeCompare(a.d))[0];
  let hero=`<section class="hero"><div class="eyebrow">RIEPILOGO DELLA GIORNATA</div><p>La tua preparazione, sotto controllo.</p><div class="hero-grid"><div class="program-card"><b>${p?E(p.name):'Allenamento<br>libero'}</b><small>PROGRAMMA DEL GIORNO</small></div><div><b>${weekLogs.length}</b><small>SESSIONI QUESTA SETTIMANA</small></div><div><b>${completed.length}</b><small>ALLENAMENTI COMPLETATI</small></div></div>${latest?`<div class="last-session"><span>ULTIMA SESSIONE</span><b>${E(latest.d.split('-').reverse().join('/'))} · ${latest.ex.length} esercizi</b></div>`:''}</section>`;
  let h=hero+(full?`<div class="row">${btn('mon','‹',-1)}<h3 class="g">${E(month.toLocaleDateString('it-IT',{month:'long',year:'numeric'}))}</h3>${btn('mon','›',1)}</div>`:'')+`<div class="cal">${c}</div>`+btn('cal',full?'Solo settimana':'Mostra mese')+
- `<h1>${E(sel.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}</h1><div class="row"><select class="g" data-c="assign">${opts([['','Allenamento libero'],...S.plans.map(x=>[x.id,x.name])],p?p.id:'')}</select>${p?btn('rep','Ogni settimana'):''}</div>`;
+ `<h1>${E(sel.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}</h1><div class="row"><select class="g" data-c="assign">${opts([['','Allenamento libero'],...S.plans.map(x=>[x.id,x.name])],p?p.id:'')}</select>${p?btn('rep','Ripeti 4 settimane'):''}</div>`+recurrencePanel()+savedSessionsPanel();
  h+=btn('focus',focusMode?'Esci dalla modalità allenamento':'Avvia modalità allenamento','','p wide'); const allSets=s.ex.flatMap(x=>x.sets), finished=allSets.filter(t=>t.ok).length;h+=`<div class="box"><h3>Sessione del giorno</h3><div class="metrics"><div class="metric"><strong>${s.ex.length}</strong><small>Esercizi</small></div><div class="metric"><strong>${finished}/${allSets.length}</strong><small>Serie</small></div><div class="metric"><strong>${Math.round(s.ex.filter(x=>U(x.n)==='rip.').flatMap(x=>x.sets.filter(t=>showKg(x.n,t))).filter(t=>t.ok).reduce((a,t)=>a+Number(t.kg)*Number(t.r),0))}</strong><small>Volume kg</small></div></div><progress max="${allSets.length||1}" value="${finished}"></progress></div>`;
  h+=`<div class="box"><div class="row"><h3 class="g">Riscaldamento</h3>${btn('wu',s.wu?'Fatto ✓':'Segna fatto','',s.wu?'done':'')}</div><p class="mut">5 min di cardio, mobilità di caviglie, anche e spalle, poi complesso a bilanciere vuoto.</p></div>`;
  s.ex.forEach((x,i)=>{const n=x.sets.filter(t=>t.ok).length;h+=`<div class="box ${s.done?'xl':''}">${btn('open',`<b>${E(displayName(x.n))}</b><br><span class="mut">${n}/${x.sets.length} serie · ${E(x.sets.map(t=>setSummary(x.n,t)).join(', '))}</span>`,i,'head')}`;
@@ -498,7 +555,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  if(hybridClick(a,v,i,j))return; note='';if(a==='tab'){focusMode=false;tab=v;edit=null;arm='';scrollTo(0,0)} if(a==='restoreauto'){restoreAuto();return} if(a==='exportauto'){exportAuto();return}
  if(a==='gen'){if(arm==='g'+v||!S.plans.some(x=>x.gen)){arm='';generate(v);scrollTo(0,0)}else arm='g'+v}if(a==='day')day=v;if(a==='mon')month=new Date(month.getFullYear(),month.getMonth()+ +v,1);
  if(a==='edit')edit=v||null;if(a==='grp')group=v;if(a==='hist')hist=hist===v?null:v;
- if(a==='rep'){S.rep[new Date(day+'T12:00').getDay()]={p:planFor(day).id,from:day};save()}
+ if(a==='rep'){startRecurrence();render();return}if(a==='stoprep'){stopRecurrence(Number(v));render();return}if(a==='resumeassignment'){changeAssignment(v);render();return}
  if(a==='day'){open=0;pick=false}
  if(a==='day'||a==='pick'||a==='tab')swap=-1;
  if(a==='swap'){swap=i;pick=true}
@@ -542,7 +599,7 @@ document.addEventListener('change',e=>{const el=e.target,c=el.dataset.c;if(!c)re
  
  if(c==='cdate'){cdate=el.value;return}
  if(c==='pos'){pos=el.value;return}
- if(c==='assign'){if(Object.values(L).some(l=>l.d===day&&l.ex.length)){note='Seduta già iniziata: non cambiare scheda per conservare lo storico.';render();return}S.cal[day]=el.value;save();render();return}
+ if(c==='assign'){note='';changeAssignment(el.value);render();return}
  if(c==='name')p.name=el.value.trim()||'Scheda';if(c==='rest')p.ex[i].rest=num(el.value);if(c==='warm')p.ex[i].warm=el.checked;
  if(c==='set')p.ex[i].sets[j][f]=num(el.value);
  if(c==='addex'&&el.value){p.ex.push(mk(el.value,20,.5,90));render()}save()});
