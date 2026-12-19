@@ -1,44 +1,51 @@
-# LIFT LAB 5.7 — Hybrid Performance System
-Pubblicare i file di questa cartella nella radice del repository esistente. Prima esportare il backup dall'app. Non pubblicare i JSON personali. La chiave locale ghisa e il formato S/L restano invariati; import compatibile con i backup Ghisa. Nessuna sincronizzazione cloud.
+# LIFT LAB 5.8 — Hybrid Coach
 
-Novità: grafici temporali per alzata (massimo, volume, ripetizioni, 1RM indicativo), filtri 4/8/12 settimane o tutto, storico; modalità focus; diario tecnico e RPE per seduta/esercizio; suggerimento contestuale condizionato al feedback precedente, annotabile o ignorabile; calcolatore dischi; percentuale massimale nelle schede; spostamento sedute non iniziate verso date libere; indicatore sedute passate non chiuse; correzione titolo programma e riferimento icona Apple. La chiusura seduta non modifica più automaticamente i carichi della scheda. Timer con vibrazione se supportata e rilascio wake lock. Backup locale precedente già presente.
+## Cosa cambia nella 5.8
 
-Verifiche: sintassi JS e service worker; rendering simulato delle sei sezioni con copia del database originale; grafico Snatch, cambio metrica e periodo, salvataggio feedback, snapshot, focus e calcolatore. Chromium ha bloccato la navigazione locale per policy; non sono stati verificati layout reale, interazioni complete, Safari, installazione PWA, suono/vibrazione o aggiornamento icona su iPhone. Non è una release certificata. Restano da approfondire analisi stagnazioni, storico decisioni completo, proposta strutturata prossima seduta, verifica ergonomia a una mano e test completi import/ripristino.
+- Hybrid Coach analizza le ultime quattro esposizioni valide dello stesso esercizio.
+- Per gli esercizi con carico esterno usa l'1RM indicativo Epley, oltre al carico e alle ripetizioni.
+- Per gli esercizi a corpo libero confronta le ripetizioni migliori.
+- Per gli esercizi assistiti o con elastici confronta soltanto sedute con la stessa configurazione, evitando di mescolare assistenze diverse.
+- Classifica la tendenza come progressione, stabilità / possibile stagnazione oppure regressione. Il confronto usa la media delle prime due e delle ultime due esposizioni; una variazione di almeno ±2% distingue una tendenza.
+- RPE e qualità tecnica condizionano i suggerimenti. Se mancano, il Coach evita di proporre un aumento.
+- I suggerimenti sono indicazioni: non cambiano automaticamente carichi o schede.
+- Le decisioni accettate o ignorate conservano anche la motivazione e i dati utilizzati.
+- Corretti gli asset PNG richiesti da manifest e service worker; cache offline aggiornata a 5.8.
 
-## 5.1 — revisione correttiva
-- Timer con scadenza persistente e avviso differito; iOS non garantisce audio in background. Usare il timer nativo Orologio se serve un allarme a schermo bloccato.
-- Record di carico anche su serie multiple; esclusione delle serie con elastici.
-- Modifica, cambio gruppo, eliminazione o archiviazione degli esercizi personalizzati.
-- Nomi inglesi visualizzati mantenendo gli identificatori storici.
-- Inventario elastici e selezione multipla per serie, con resistenza nominale e modalità.
-- Test Node con DOM simulato: sei schermate, record, eliminazione, scadenza timer. Safari/iPhone non collaudati.
-- Restano da completare: grafici specifici assistenza, gestione completa inventario, coach avanzato e collaudo browser.
+## Dati e compatibilità
 
-## 5.2 — revisione
-Ricerca bilingue, peso medio, storico elastici e decisioni Coach, modifica inventario. Timer invariato.
+La chiave locale `ghisa`, la struttura `S/L` e il formato dei backup restano invariati. I dati personali non sono inclusi in questo pacchetto. Non è introdotta alcuna sincronizzazione cloud.
 
-5.3: selezione grafica elastici, modalità adattive per serie. Immagini incorporate offline.
+Prima di aggiornare, esporta un backup dall'app. Pubblica i file di questo pacchetto nella radice dello stesso repository e apri lo stesso URL su iPhone. Non cancellare i dati del sito e non cambiare URL/origine: i dati locali sono associati all'origine web.
 
+## File da pubblicare
 
-## 5.4 – Power Bands inventory
-Quantità per colore con immagini integrate; selezione ripetuta fino alla quantità disponibile.
+1. `index.html`
+2. `manifest.webmanifest`
+3. `sw.js`
+4. `icon-180.png`
+5. `icon-192.png`
+6. `icon-512.png`
+7. `gear-plates.png`
+8. `gear-strength.png`
 
-## 5.5 Visual Home Gym
-Inventario grafico dischi, manubri e kettlebell; quantità individuali. Alcuni pesi non hanno ancora render dedicati.
+Questo README è il nono file del pacchetto; può restare nel repository.
 
+## Verifiche eseguite
 
-5.6: inventario standard separato, pesi concordati, immagini dischi corrette. Dati preesistenti conservati.
+- Controllo sintattico JavaScript con Node.js.
+- Test logici su progressione, stabilità, regressione, corpo libero ed esercizi assistiti.
+- Verifica che tutti i file richiesti dal service worker siano presenti nel pacchetto.
 
+Non sono ancora certificati il comportamento reale su Safari/iPhone, l'installazione PWA su dispositivo, l'audio del timer in background o il ripristino su un dispositivo con dati reali. Dopo la pubblicazione, verifica la versione 5.8, lo storico e l'inventario prima di eliminare qualsiasi vecchia copia.
 
-## 5.7 — Compact Training (18 dicembre 2026)
+## Revisione 5.8 – pacchetto aggiornato
+- FIX-016: ritaglio sagomato CSS per Hex Dumbbells e Kettlebell; ripristinate le immagini originali ad alta risoluzione e le icone della 5.7. Nessun cambio ai pesi, ai dischi o agli elastici.
+- FIX-017: touch-action: manipulation sui controlli di serie e quantità e font minimo 16 px negli input della serie; non disabilita il pinch zoom globale.
+- FIX-018: 22 px di margine sopra il tasto Mostra mese / Solo settimana.
+- Coach: tutte le configurazioni di una seduta sono considerate separatamente; serie senza ripetizioni positive o assistite senza elastico escluse; zavorra e resistenza confrontate a parità di carico esterno. Il suggerimento in allenamento è limitato alla configurazione effettiva della scheda e non propone più un numero di kg non verificato. Il RPE più alto tra esercizio e seduta condiziona il consiglio.
+- Timer: logica e interfaccia invariati rispetto alla 5.7 approvata. Nuova cache PWA 5.8-2.
 
-- **Massimali:** all'avvio, all'importazione e al ripristino viene recuperato il carico massimo reale dalle serie spuntate, anche multiple e nelle sedute aperte. Le equivalenze Squat / Back Squat, Panca piana / Bench Press e gli altri nomi inglesi noti mantengono gli identificatori originari delle schede e dello storico. Il riferimento non diminuisce automaticamente; il record registrato, il massimo di una singola e la stima Epley sono distinti. Serie assistite, con elastici o a corpo libero escluse dal record di carico.
-- **RPE:** scala 1–10 colorata con descrizione e possibilità di cancellare la valutazione ("Non indicato") nella seduta o nel singolo esercizio.
-- **Timer:** -30s / +30s / Salta, barra del tempo restante, pulsanti senza ritorno a capo e scadenza persistente. Nessuna modifica alla gestione dell'audio in background: BUG-001 rimane sospeso come concordato.
-- **Elastici:** stessa grafica della 5.6; selezione più compatta con tre colonne anche su iPhone e conteggio selezionati/disponibili.
-- **Home Gym:** griglia 5 colonne dischi, 4 manubri e 3 kettlebell su desktop; due colonne su schermi piccoli, ultimo elemento dispari centrato. Immagini originali approvate mostrate con ritagli e maschere CSS per contorni più puliti, senza ricampionare le immagini. Due asset PNG aggiunti e inclusi nella cache offline. I pesi standard concordati sono conservati. Corretto il parsing della vecchia lista pesi separata da virgole.
-- **Dati:** chiave locale ghisa, struttura S/L, formato backup e icone originali mantenuti. Nessun dato personale incluso nel pacchetto.
-
-**Installazione:** prima esportare un backup dall'iPhone. Estrarre lo ZIP e pubblicare tutti e nove i file nella radice del repository esistente (inclusi gear-plates.png e gear-strength.png). Non pubblicare backup personali. Aprire lo stesso URL su iPhone; verificare il numero di versione 5.7 e la presenza dello storico. Non cancellare i dati del sito. La grafica è incorporata o servita dagli asset locali e non richiede un servizio a pagamento.
-
-**Collaudo:** test automatici Node con DOM simulato su copia del backup Ghisa (18 schede, 3 allenamenti, 2 chiusi), sei sezioni, recupero massimali/alias, aggiornamento serie, grafici, backup/importazione/ripristino, RPE, timer e selezione elastici. Controllo archivio e asset offline. Il browser locale non è disponibile; visualizzazione e maschere CSS, audio, PWA e Safari/iPhone reali non sono stati collaudati sul dispositivo.
+### Collaudo della revisione
+PASS: 13 verifiche di regressione in Node con DOM simulato (massimali, backup storico reale, inventario, navigazione, timer, RPE, serie, chiusura seduta); 6 verifiche mirate del Coach (progressione con RPE alto, stabilità, regressione, modalità miste, resistenza e assistenza).
+Non collaudati: aspetto grafico e gesture reali in Safari iOS; Chromium non si è avviato nell'ambiente. Il ritaglio CSS e lo spazio calendario vanno verificati visivamente. La funzione audio in background non è stata modificata. Il Coach è indicativo, non distingue automaticamente serie di riscaldamento non marcate e non prescrive il carico.
